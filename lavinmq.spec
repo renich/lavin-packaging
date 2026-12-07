@@ -1,5 +1,5 @@
 %global forgeurl https://github.com/cloudamqp/lavinmq
-Version:        2.12.0
+Version:        2.12.1
 %forgemeta
 
 Name: lavinmq

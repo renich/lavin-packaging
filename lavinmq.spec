@@ -1,5 +1,5 @@
 %global forgeurl https://github.com/cloudamqp/lavinmq
-Version:        2.11.2
+Version:        2.12.0
 %forgemeta
 
 Name: lavinmq
@@ -83,11 +83,11 @@ export CRYSTAL_CACHE_DIR="%{_builddir}/.crystal-cache"
 # Ensure Fedora build flags are respected if the upstream Makefile supports them.
 # If crystal ignores CFLAGS, that is often acceptable for non-C languages,
 # but we still use the macro for parallelism.
-%make_build
+%make_build LIBGC=
 
 
 %install
-%make_install UNITDIR=%{_unitdir} SYSUSERSDIR=%{_sysusersdir}
+%make_install LIBGC= UNITDIR=%{_unitdir} SYSUSERSDIR=%{_sysusersdir}
 
 # Install user service unit
 install -Dpm 0644 %{SOURCE4} %{buildroot}%{_userunitdir}/%{name}.service
@@ -116,9 +116,9 @@ rm -f spec/clustering_spec.cr spec/launcher_bind_spec.cr
 
 # Run tests (exclude etcd-tagged specs where etcd is unavailable: F45+, Rawhide, EL10)
 %if 0%{?fedora} && 0%{?fedora} < 45
-make test
+make test LIBGC=
 %else
-make test TAGS="~etcd"
+make test LIBGC= TAGS="~etcd"
 %endif
 
 
